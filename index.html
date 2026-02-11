@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>¿Quieres ser mi enamorada?</title>
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff4e8d, #ff9a9e);
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+.container {
+    text-align: center;
+    position: relative;
+}
+h1 {
+    font-size: 2.5rem;
+    color: white;
+    margin-bottom: 40px;
+}
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    position: absolute;
+}
+#yesBtn {
+    background-color: #28a745;
+    color: white;
+    left: -80px;
+}
+#noBtn {
+    background-color: #dc3545;
+    color: white;
+    left: 80px;
+}
+.message {
+    font-size: 2rem;
+    color: white;
+    margin-top: 80px;
+    display: none;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>¿Quieres ser mi enamorada? ❤️</h1>
+    <button id="yesBtn">Sí</button>
+    <button id="noBtn">No</button>
+    <div class="message" id="message">Sabía que dirías que sí 😍💖</div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const message = document.getElementById("message");
+
+document.addEventListener("mousemove", function(e) {
+    const rect = noBtn.getBoundingClientRect();
+    const distance = Math.hypot(
+        e.clientX - (rect.left + rect.width / 2),
+        e.clientY - (rect.top + rect.height / 2)
+    );
+
+    if (distance < 100) {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 50);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+});
+
+yesBtn.addEventListener("click", function() {
+    message.style.display = "block";
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+});
+</script>
+
+</body>
+</html>
